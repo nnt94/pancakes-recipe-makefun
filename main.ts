@@ -38,20 +38,36 @@
 //      stack taste like pancakes, and the fizz is gone by
 //      the time a rested batter reaches the pan. Killed.
 //
-// v1 line (198/200, first commit): candidate A as written
-// below. Weakness on re-read: "till just lumpy" and a rest
-// are what every second entry in a 332 field will say, and
-// nothing in the line actually makes the cakes taller than
-// the leavening alone - the brief asks for tall, tender and
+// v1 line (198/200, first commit): candidate A - whole
+// eggs, melted butter, "till just lumpy", rest, bubble cue.
+// Weakness on re-read: lumpy batter and a rest are what
+// every second entry in a 332 field will say, and nothing
+// in the line actually makes the cakes taller than the
+// leavening alone - the brief asks for tall, tender and
 // golden at once, and v1 only argues tender. The trick slot
 // is empty.
+//
+// Revision 1 (this commit) changes the mechanism, not the
+// adjectives: candidate B, separated eggs. The yolks go in
+// with the buttermilk, the base rests its 10 minutes so the
+// flour hydrates and the soda starts against the acid, and
+// only then are the whites - beaten stiff, which is what
+// "stiff whites" names - folded in, so the foam that lifts
+// the stack is folded at the last moment instead of
+// standing and deflating through the rest. That order is
+// the trick a cook remembers: rest first, whites last.
+// "Till just lumpy" and "melted" paid for the new clause;
+// plain butter is the cost, and browning it is the obvious
+// next spend if characters can be found. The ratio, both
+// leaveners, the rest, the heat and the bubble cue are
+// unchanged, so the line still cooks in the order it reads.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const MAX_CHARACTERS = 200;
 const LINE =
-  'Mix 250g flour, 2 tsp baking powder, 1/2 tsp soda, 2 tbsp sugar, 1/2 tsp salt, 300ml buttermilk, 2 eggs, 40g melted butter till just lumpy; rest 10 min; medium-low pan, flip when bubbles pop, 1 min.';
+  'Mix 250g flour, 2 tsp baking powder, 1/2 tsp soda, 2 tbsp sugar, 1/2 tsp salt, 300ml buttermilk, 2 yolks, 40g butter; rest 10 min, fold in stiff whites; medium-low pan, flip when bubbles pop, 1 min.';
 
 function validateEntry(text: string): number {
   const count = [...text].length; // code points, not UTF-16 units
