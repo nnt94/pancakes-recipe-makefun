@@ -61,13 +61,30 @@
 // next spend if characters can be found. The ratio, both
 // leaveners, the rest, the heat and the bubble cue are
 // unchanged, so the line still cooks in the order it reads.
+//
+// Revision 2 (this commit) finds those characters: the word
+// "pan" after "medium-low" is the one noun the sentence
+// does not need - a heat setting followed by "flip when
+// bubbles pop" can only be a pan - and dropping it buys
+// "brown" before "butter", landing exactly on the 200
+// budget. Brown butter is the golden third of the brief:
+// the milk solids toast before the batter is mixed, so the
+// cakes brown deeper and taste nutty at the same
+// medium-low heat that keeps the centres tender, instead
+// of relying on a hotter pan that would scorch the sugar.
+// The line is pure ASCII on purpose, so its character count
+// is its byte count under any reading of the gate. Final:
+// tall from the stiff whites folded in last, tender from
+// the thick 250g-to-300ml batter and the rest, golden from
+// the brown butter and the sugar - each claim in the brief
+// is carried by a named amount or step, nothing is slogan.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const MAX_CHARACTERS = 200;
 const LINE =
-  'Mix 250g flour, 2 tsp baking powder, 1/2 tsp soda, 2 tbsp sugar, 1/2 tsp salt, 300ml buttermilk, 2 yolks, 40g butter; rest 10 min, fold in stiff whites; medium-low pan, flip when bubbles pop, 1 min.';
+  'Mix 250g flour, 2 tsp baking powder, 1/2 tsp soda, 2 tbsp sugar, 1/2 tsp salt, 300ml buttermilk, 2 yolks, 40g brown butter; rest 10 min, fold in stiff whites; medium-low, flip when bubbles pop, 1 min.';
 
 function validateEntry(text: string): number {
   const count = [...text].length; // code points, not UTF-16 units
